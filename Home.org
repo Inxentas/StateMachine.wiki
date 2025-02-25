@@ -1,0 +1,13 @@
+# Welcome to the StateMachine wiki!
+State machines are a relatively simple way to drive AI behavior in video games. I wrote StateMachine because I disliked coding behaviors in MonoBehaviors directly and disliked the lack of a proper timing mechanic. I also disliked coroutines, so here we are. Welcome to the wiki!
+
+** StateMachine
+The basic StateMachine you should extend yours from.
+
+** State
+The basic State from which other States are extended.
+
+** StateTimer
+An extention of State, which provides a handy progress value... but makes no assumptions about it's use!
+
+

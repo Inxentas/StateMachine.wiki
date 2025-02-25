@@ -5,18 +5,18 @@ State machines are a relatively simple way to drive AI behavior in video games. 
 The basic StateMachine you should extend yours from.
 
 ** State
-The basic State from which other States are extended. It provides three core virtual methods you are about to extend over and over in your own code. These are, in order of execution:
+The basic State from which other States are extended. It provides three core virtual methods you are about to extend over and over in your own code. These are, in order of guaranteed execution:
 
-*** OnEnter
-When a State is entered, this method is called by the StateMachine. It serves as an oppurtunity to set variables, such as NavMeshAgent speeds.
+*** OnEnter()
+When a State is entered, this method is guaranteed to be called by the StateMachine. It serves as an oppurtunity to set variables, such as NavMeshAgent speeds.
 
-*** OnUpdate
+*** OnUpdate()
 When StateMachine.Run is called, this method is called. This provides consistent per-frame execution of code.
 
-*** OnExit
-When another State is set in the StateMachine, this method is called by that StateMachine before the new State's OnEnter method is called. It serves as an oppurtunity to clean things up, reset NavMeshAgents and the like.
+*** OnExit()
+When another State is set in the StateMachine, this method is guaranteed to be called by that StateMachine before the new State's OnEnter method is called. It serves as an oppurtunity to clean things up, reset NavMeshAgents and the like.
 
 ** StateTimer
-An extention of State, which provides a handy progress value... but makes no assumptions about it's use!
+An extention of State, which provides a handy progress value between 0 and 1... but makes no assumptions about it's use!
 
 

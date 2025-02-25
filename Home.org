@@ -1,11 +1,20 @@
 # Welcome to the StateMachine wiki!
-State machines are a relatively simple way to drive AI behavior in video games. I wrote StateMachine because I disliked coding behaviors in MonoBehaviors directly and disliked the lack of a proper timing mechanic. I also disliked coroutines, so here we are. Welcome to the wiki!
+State machines are a relatively simple way to drive AI behavior in video games. I wrote StateMachine because I disliked coding behaviors in MonoBehaviors directly, and disliked the lack of a proper timing mechanic. I also disliked coroutines and enjoy OOP, so here we are. Welcome to the wiki!
 
 ** StateMachine
 The basic StateMachine you should extend yours from.
 
 ** State
-The basic State from which other States are extended.
+The basic State from which other States are extended. It provides three core virtual methods you are about to extend over and over in your own code. These are, in order of execution:
+
+*** OnEnter
+When a State is entered, this method is called by the StateMachine. It serves as an oppurtunity to set variables, such as NavMeshAgent speeds.
+
+*** OnUpdate
+When StateMachine.Run is called, this method is called. This provides consistent per-frame execution of code.
+
+*** OnExit
+When another State is set in the StateMachine, this method is called by that StateMachine before the new State's OnEnter method is called. It serves as an oppurtunity to clean things up, reset NavMeshAgents and the like.
 
 ** StateTimer
 An extention of State, which provides a handy progress value... but makes no assumptions about it's use!
